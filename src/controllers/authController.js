@@ -63,13 +63,17 @@ export const loginUser = async (req, res) => {
       { expiresIn: "1h" }
     );
 
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-      maxAge: 60 * 60 * 1000
-    });
-
+    // res.cookie("token", token, {
+    //   httpOnly: true,
+    //   secure: process.env.NODE_ENV === "production",
+    //   sameSite: "strict",
+    //   maxAge: 60 * 60 * 1000
+    // });
+res.cookie("token", token, {
+  httpOnly: true,
+  secure: true,      // MUST be true (Render = HTTPS)
+  sameSite: "none",  // MUST be none for cross-origin
+});
     res.json({
       message: "Login successful",
       user: {
